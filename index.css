@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --color-simurg-900: #0a0e27;
+  --color-simurg-800: #121842;
+  --color-simurg-700: #1a2260;
+  --color-simurg-600: #2a3580;
+  --color-simurg-500: #3d4a9e;
+  --color-simurg-400: #5b6bc0;
+  --color-simurg-300: #7986cb;
+  --color-simurg-200: #9fa8da;
+  --color-simurg-100: #c5cae9;
+  --color-simurg-50: #e8eaf6;
+  --color-gold-500: #c9a84c;
+  --color-gold-400: #d4b85e;
+  --color-gold-300: #e0c97a;
+  --color-gold-200: #ebd99a;
+  --color-gold-100: #f5ecc0;
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: linear-gradient(180deg, #0a0e27 0%, #121842 50%, #0a0e27 100%);
+  color: #e8eaf6;
+  min-height: 100vh;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(10, 14, 39, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 76, 0.4);
+  border-radius: 2px;
+}
+
+/* Scale animation */
+@keyframes scaleIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(201, 168, 76, 0); }
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.4s ease-out;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.animate-pulse-gold {
+  animation: pulse-gold 2s infinite;
+}
+
+.shimmer-bg {
+  background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+/* Progress bar */
+.progress-bar {
+  background: linear-gradient(90deg, #c9a84c, #e0c97a);
+  transition: width 0.4s ease;
+}
+
+/* Rating buttons */
+.rating-btn {
+  transition: all 0.2s ease;
+}
+.rating-btn:active {
+  transform: scale(0.95);
+}
+
+/* Glass morphism card */
+.glass-card {
+  background: rgba(18, 24, 66, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 168, 76, 0.15);
+}
+
+/* Gold gradient text */
+.gold-text {
+  background: linear-gradient(135deg, #c9a84c, #e0c97a, #c9a84c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Enneagram symbol decoration */
+.ennea-symbol {
+  width: 120px;
+  height: 120px;
+  border: 2px solid rgba(201, 168, 76, 0.3);
+  border-radius: 50%;
+  position: relative;
+}
+
+.ennea-symbol::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: 50%;
+}
